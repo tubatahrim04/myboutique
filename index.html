@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fontawesome-4.7@4.7.0/css/font-awesome.min.css">
+    <style>
+            body {
+                background-image: linear-gradient(to right, #a855f7, #ec4899);
+            }
+        header{
+            display: flex;
+           height: 100px;
+            position: relative;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;   
+            text-align: center;
+        }
+        #background-video{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        header h1{
+            background: linear-gradient(to right,#a855f7,#ec4899);
+            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+            font-size: 36pt;
+         
+            margin: 0;
+           
+          }
+          nav{
+            padding: 10px;
+            height: 50px;
+            background-color: black;
+            justify-content: space-between;
+            align-items: center;
+             border-radius: 10px;
+             margin-top: 10px;
+             display: flex;
+          }
+          nav a{
+            text-decoration: none;
+            font-size: 20pt;
+            color: whitesmoke;
+            margin-left: 20px;
+          }
+          nav a:hover{
+            transition: 2s;
+            color:#a855f7;
+          }
+          nav button{
+            
+            width: 200px;
+            height: 50px;
+            margin-right: 25px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            transition: 2s;
+            font-size: 20pt;
+          }
+          nav button:hover{
+            background-color:#ec4899;
+            transform: translateX(5px);
+          }
+          .about{
+            width: 100%;
+            height: 60vh;
+            display: flex;
+          }
+          .about .content{
+            width: 40%;
+            height: 90%;
+            padding: 20px;
+          }
+          .about .content p{
+           font-size: 20px;
+           font-style: oblique;
+           text-align: justify;
+          }
+          /*imageslide*/
+          .imageslide{
+           width: 70%;
+           height: 300px;
+            border-radius: 20px;
+            margin: 20px auto;
+          position: relative;
+          overflow: hidden;
+          }
+          .imageslide img{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity:0;
+            animation: myfade 16s infinite;
+            border-radius:  20px;
+          }
+          .imageslide img:nth-child(1) {animation-delay: 0s;}
+         .imageslide img:nth-child(2) {animation-delay: 3s;}
+          .imageslide img:nth-child(3) {animation-delay: 6s;}
+          .imageslide img:nth-child(4) {animation-delay: 9s;}
+
+
+            @keyframes myfade{
+                0%{opacity: 0;}
+                5%{opacity: 1;}
+                25%{opacity: 1;}
+                300%{opacity: 0;}
+            }
+
+            /*contact section*/
+            html{
+                scroll-behavior: smooth;
+            }
+            .contact{
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            margin-top: 10px;
+            border-radius: 10px;
+             flex-wrap: wrap;
+             padding: 20px;
+             gap: 20px;
+            
+            }
+            .contactform{
+            width: 50%;
+            height: 90%;
+            padding: 20px;
+             background-color: rgb(243, 79, 194);
+             border-radius: 10px;
+             margin-top: 10px;
+             margin-left: 10px;
+            }
+           
+             .contactform input[type="text"],
+             input[type="email"],
+             textarea{
+                width: 100%;
+                padding: 10px;
+                border-radius: 5px;
+                border: none;
+                border-bottom: 2px solid black;
+                background-color: rgb(246, 235, 241);
+            }
+             .contactform button{
+                width: 100%;
+                padding: 10px;
+                border-radius: 5px;
+                border: none;
+                background-color: rgb(237, 233, 233);
+                color: rgb(16, 15, 16);
+                font-size: 20pt;
+                cursor: pointer;
+                box-shadow: 2px 5px 10px rgba(0,0,0,0.3);
+            }
+             .contactform button:hover{
+                background-color:#a855f7 ;
+                transform: translateX(-5px);
+            }
+            .contact iframe{
+                width: 100%;
+                height: 300px;
+                border: none;
+                border-radius: 10px;
+                right: 30px;
+            }
+               /*footer css */
+          footer{
+           
+        background: linear-gradient(to left,#a855f7,#ec4899);
+            color: whitesmoke;
+            justify-content: center;
+            align-content: center;
+            border-radius: 10px;
+            margin-top: 20px;
+          }
+          .social-icons a{
+            color: aliceblue;
+          }
+          footer h2{
+            text-align: center;
+            
+          }
+          footer h3{
+            text-align: center;
+          }
+          footer .fa:hover{
+            color: #111111;
+            transform: scale(1.1);
+          }
+          /responsive/
+          
+            
+           
+
+    </style>
+</head>
+<body>
+    <header>
+        <video autoplay muted loop id="background-video">
+            <source src="vidssave.com Best video Background for editing by RG CREATION 1080p.mp4" type="video/mp4">
+        </video>
+        <h1>My Boutique</h1>
+    </header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#contact">Contact</a>
+        <a href="#about">About</a>
+        <a href="login.html" style="float: right;">
+            <button onclick="logindisp()">Login/signup</button></a>
+    </nav>
+    <script>
+        let logindisp = () => {
+            window.location
+        window.location.href="login.html";
+        }
+    </script>
+    <section class="about" id="about">
+        <div class="imageslide">
+<img src="images/1.jpg" alt="slide2">
+<img src="images/2.jpg" alt="slide3">
+<img src="images/2.webp" alt="slide4">
+<img src="images/4.jpg" alt="slide1">
+</div>
+        <div class="content">
+            <h3>About Company</h3>
+            <p> A boutique is a small, stylish retail store that specializes in offering unique clothing, accessories, and other fashionable items, providing a personalized shopping experience.</p>
+        </div>
+    </section>
+    <section class="contact" id="contact">
+        <div class="contactform">
+            <h3>Contact</h3>
+            <form action="" method="post">
+                <label for="">Full Name:</label><br>
+                <input type="text" placeholder="Name" required><br><br>
+                <input type="email" placeholder="Email" required><br><br>
+                <label for="">Mobile Number:</label><br>
+                <input type="tel" placeholder="+91 " required><br><br>
+                <label for="">Message:</label><br>
+                <textarea name="" id="" cols="30" rows="10" placeholder="Message"></textarea><br><br>
+                <button type="submit" value="send">Submit</button>
+            </form>
+        </div>
+        <div class="contactus">
+                <h3>Contact Us</h3>
+            <i> <b> Phone: 999-888-7777</b>
+            <br>   <b>Email:myboutique@gmail.com</b><br>
+            <b> Address: 123 Main Street, City, Country</b><br></i>
+            <br><b><i>Location:</i></b><br>
+           
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3881.1732951957006!2d78.0522957!3d13.401594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb20582802ab47f%3A0x5031d5c5411eb096!2sBaby&#39;s%20World!5e0!3m2!1sen!2sin!4v1777709732975!5m2!1sen!2sin" 
+        width="300" height="450" style="border:0;" allowfullscreen="" 
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    </section>
+    <footer>
+        
+             <h2>Follow us on //
+             
+               
+    <i class="fa fa-facebook-official" aria-hidden="true"></i></a>
+      <i class="fa fa-instagram" aria-hidden="true"></i>
+      <i class="fa fa-linkedin-square" aria-hidden="true"></i>
+      <i class="fa fa-youtube-play" aria-hidden="true"></i>
+      <i class="fa fa-twitter-square" aria-hidden="true"></i></h2>
+      
+
+      <h3>Copyrights &copy 2026 Myboutique.com All Rights Reserved </h3>
+    
+    </footer>
+</body>
+</html>
